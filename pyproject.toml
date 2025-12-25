@@ -1,0 +1,72 @@
+[project]
+name = "python-meetup-application-profiling"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "advanced-alchemy",
+    "aiomonitor>=0.7.1",
+    "aiosqlite",
+    "alembic",
+    "austin-dist>=4.0.0",
+    "granian",
+    "litestar-offline-docs>=1.1.0",
+    "litestar[prometheus]",
+    "loguru>=0.7.3",
+    "microbootstrap",
+    "py-spy>=0.4.1",
+    "pydantic",
+    "pydantic-settings>=2.12.0",
+    "pyinstrument>=5.1.1",
+    "pyroscope-io>=0.8.14",
+    "scalene>=2.0.1",
+    "sqlalchemy",
+    "that-depends",
+]
+
+[project.optional-dependencies]
+dev = [
+    "mypy",
+    "pytest",
+    "pytest-xdist",
+    "ruff",
+]
+
+[tool.ruff]
+fix = true
+exclude = ["alembic"]
+unsafe-fixes = true
+line-length = 120
+
+[tool.ruff.format]
+docstring-code-format = true
+
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = [
+    "EM",
+    "FBT",
+    "TRY003",
+    "D1",
+    "D203",
+    "D213",
+    "G004",
+    "FA",
+    "ANN101",
+    "ANN102",
+    "COM812",
+    "ISC001",
+    "RUF001",
+    "ARG001",
+    "ANN201",
+    "BLE001",
+    "S104",
+    "INP001",
+]
+
+[tool.ruff.lint.isort]
+no-lines-before = ["standard-library", "local-folder"]
+known-third-party = []
+known-local-folder = []
+lines-after-imports = 2
